@@ -34,7 +34,10 @@ try
 {
     Log.Information("Iniciando API de NetCash");
 
-    // Configuracion de controladores
+    // ==========================================
+    // CONFIGURACION DE CONTROLADORES
+    // ==========================================
+
     builder.Services.AddControllers();
 
     // ==========================================
@@ -91,6 +94,10 @@ try
         IAutenticacionServicio,
         AutenticacionServicio>();
 
+    builder.Services.AddScoped<
+        IContrasenaServicio,
+        ContrasenaServicio>();
+
     builder.Services.AddScoped<InicializadorUsuarios>();
 
     // ==========================================
@@ -107,11 +114,20 @@ try
 
     // ==========================================
     // INYECCION DE DEPENDENCIAS - USUARIOS
+    // ARQUITECTURA ONION - NETCASH 2.0
     // ==========================================
+
+    // Repositorio de persistencia de usuarios.
+
+    builder.Services.AddScoped<
+        IUsuarioRepositorio,
+        UsuarioRepositorio>();
+
+    // Servicio de usuarios ubicado en Aplicacion.
 
     builder.Services.AddScoped<
         IUsuarioServicio,
-        UsuarioServicio>();
+        NetCash.Aplicacion.Servicios.UsuarioServicio>();
 
     // ==========================================
     // INYECCION DE DEPENDENCIAS - CAJAS
@@ -265,6 +281,10 @@ try
                 };
         });
 
+    // ==========================================
+    // AUTORIZACION
+    // ==========================================
+
     builder.Services.AddAuthorization();
 
     // ==========================================
@@ -272,6 +292,7 @@ try
     // ==========================================
 
     builder.Services.AddEndpointsApiExplorer();
+
     builder.Services.AddSwaggerGen();
 
     // ==========================================
@@ -288,9 +309,16 @@ try
         });
     });
 
+    // ==========================================
+    // CONSTRUCCION DE LA APLICACION
+    // ==========================================
+
     var app = builder.Build();
 
-    // Registro de solicitudes HTTP
+    // ==========================================
+    // REGISTRO DE SOLICITUDES HTTP
+    // ==========================================
+
     app.UseSerilogRequestLogging();
 
     // ==========================================
@@ -407,7 +435,10 @@ try
 catch (Exception ex) when (
     ex is not Microsoft.Extensions.Hosting.HostAbortedException)
 {
-    Log.Fatal(ex, "Error al iniciar la API NetCash");
+    Log.Fatal(
+        ex,
+        "Error al iniciar la API NetCash");
+
     throw;
 }
 finally
