@@ -109,7 +109,32 @@ mantenibilidad y escalabilidad del proyecto?
 ¿Cómo organizar las pruebas funcionales para comprobar
 la comunicación entre los componentes y el cumplimiento
 de las reglas de negocio del sistema?
+### Prompt 13 - Recuperación de contraseña
 
+¿Cómo implementar un mecanismo seguro de recuperación
+de contraseña mediante tokens temporales, SMTP y Mailpit?
+
+### Prompt 14 - Importación masiva
+
+¿Qué alternativas permiten implementar la importación
+masiva de usuarios y clientes mediante archivos CSV,
+considerando validaciones y manejo de errores?
+
+### Prompt 15 - Funciones almacenadas
+
+¿Cómo integrar funciones almacenadas de PostgreSQL
+con Entity Framework Core y automatizar su creación
+mediante migraciones?
+
+### Prompt 16 - Auditoría del sistema
+
+¿Qué buenas prácticas permiten implementar registros
+de auditoría, advertencias y errores mediante Serilog?
+
+### Prompt 17 - Pruebas de API REST
+
+¿Cómo organizar y configurar las pruebas de endpoints
+mediante Postman y autenticación JWT?
 ## 5. Aplicación de la asistencia técnica
 
 La inteligencia artificial fue empleada como recurso
